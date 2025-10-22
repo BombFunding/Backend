@@ -13,3 +13,23 @@ def create_transaction(sender, instance, created, **kwargs):
         if last_transaction:
             
             pass
+
+@receiver(post_save, sender=BaseUser)
+def hello(sender, instance, created, **kwargs):
+    
+    if not created:
+        
+        last_transaction = Transaction.objects.filter(investor_user=instance).last()
+        if last_transaction:
+            
+            pass
+
+@receiver(post_save, sender=BaseUser)
+def test(sender, instance, created, **kwargs):
+    
+    if not created:
+        
+        last_transaction = Transaction.objects.filter(investor_user=instance).last()
+        if last_transaction:
+            
+            pass
