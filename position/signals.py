@@ -30,6 +30,6 @@ def test(sender, instance, created, **kwargs):
     if not created:
         
         last_transaction = Transaction.objects.filter(investor_user=instance).last()
-        if last_transaction:
+        if not last_transaction:
             
             pass
